@@ -415,6 +415,7 @@
       playerRatio: 8
       lateJoinAdditional: false
       multiAntagSetting: NotExclusive
+      agentName: ttt-officer-round-end-agent-name
       mindRoles:
       - MindRoleTTTOfficer
 
