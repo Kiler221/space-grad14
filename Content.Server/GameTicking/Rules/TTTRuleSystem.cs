@@ -14,11 +14,13 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
 using Content.Shared.Implants;
 using Content.Shared.Interaction.Events;
+using Content.Shared.Inventory;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Roles;
+using Robust.Shared.Containers;
 using Robust.Shared.Timing;
 
 namespace Content.Server.GameTicking.Rules;
@@ -31,6 +33,8 @@ public sealed class TTTRuleSystem : GameRuleSystem<TTTRuleComponent>
 {
     [Dependency] private readonly AntagSelectionSystem _antag = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
+    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] private readonly InventorySystem _inventory = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly SharedSubdermalImplantSystem _implant = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
@@ -52,7 +56,7 @@ public sealed class TTTRuleSystem : GameRuleSystem<TTTRuleComponent>
         SubscribeLocalEvent<TTTPocketWatchComponent, UseInHandEvent>(OnWatchUse);
         SubscribeLocalEvent<TTTPocketWatchComponent, ExaminedEvent>(OnWatchExamined);
 
-        SubscribeLocalEvent<SetSelectorComponent, OpenTTTKitEvent>(OnKitImplantOpen);
+        SubscribeLocalEvent<TTTKitImplantComponent, OpenTTTKitEvent>(OnKitImplantOpen);
     }
 
     protected override void Started(EntityUid uid, TTTRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
@@ -110,14 +114,18 @@ public sealed class TTTRuleSystem : GameRuleSystem<TTTRuleComponent>
 
             _antag.SendBriefing(mob, Loc.GetString("ttt-terrorist-role-greeting"), Color.Red, null);
 
-            // The terrorist carries no physical items: a concealed storage implant replaces the
-            // toolbox, and a second implant grants the kit-selection menu via an action.
+            // The terrorist carries no physical items in hand: a concealed storage implant
+            // replaces the toolbox, and a kit implant grants an action to (re)open the menu.
             _implant.AddImplant(mob, ent.Comp.ToolboxImplantProto);
-            var kitImplant = _implant.AddImplant(mob, ent.Comp.KitImplantProto);
+            _implant.AddImplant(mob, ent.Comp.KitImplantProto);
 
-            // Open the kit-selection menu right away; it can be reopened with the implant action.
-            if (kitImplant is { } implant)
-                _ui.OpenUi(implant, SetSelectorUIKey.Key, mob);
+            // The kit selector lives inside the spawn backpack so the chosen gear ends up in the
+            // backpack on the terrorist's back instead of on the floor.
+            var selector = Spawn(ent.Comp.KitSelectorProto, Transform(mob).Coordinates);
+            if (!TryInsertIntoBackpack(mob, selector))
+                _hands.TryPickupAnyHand(mob, selector);
+
+            _ui.OpenUi(selector, SetSelectorUIKey.Key, mob);
         }
         else if (_roles.MindHasRole<TTTOfficerRoleComponent>(mindId))
         {
@@ -129,13 +137,46 @@ public sealed class TTTRuleSystem : GameRuleSystem<TTTRuleComponent>
         }
     }
 
-    private void OnKitImplantOpen(Entity<SetSelectorComponent> ent, ref OpenTTTKitEvent args)
+    private void OnKitImplantOpen(Entity<TTTKitImplantComponent> ent, ref OpenTTTKitEvent args)
     {
         if (args.Handled)
             return;
 
-        _ui.OpenUi(ent.Owner, SetSelectorUIKey.Key, args.Performer);
         args.Handled = true;
+
+        if (TryFindKitSelector(args.Performer, out var selector))
+            _ui.OpenUi(selector, SetSelectorUIKey.Key, args.Performer);
+        else
+            _popup.PopupEntity(Loc.GetString("ttt-kit-already-taken"), args.Performer, args.Performer);
+    }
+
+    private bool TryInsertIntoBackpack(EntityUid mob, EntityUid item)
+    {
+        if (_inventory.TryGetSlotEntity(mob, "back", out var backpack)
+            && _container.TryGetContainer(backpack.Value, SharedSubdermalImplantSystem.BaseStorageId, out var storage))
+            return _container.Insert((item, null, null, null), storage);
+
+        return false;
+    }
+
+    private bool TryFindKitSelector(EntityUid user, out EntityUid selector)
+    {
+        selector = default;
+
+        if (!_inventory.TryGetSlotEntity(user, "back", out var backpack)
+            || !_container.TryGetContainer(backpack.Value, SharedSubdermalImplantSystem.BaseStorageId, out var storage))
+            return false;
+
+        foreach (var item in storage.ContainedEntities)
+        {
+            if (HasComp<SetSelectorComponent>(item))
+            {
+                selector = item;
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private void OnGetBriefing(Entity<TTTTerroristRoleComponent> role, ref GetBriefingEvent args)

@@ -65,8 +65,6 @@
     - TTTLoudSet
     - TTTMixedSet
     maxSelectedSets: 1
-    spawnedStoragePrototype: ClothingBackpackDuffel
-    spawnedStorageContainer: storagebase
     approveSound:
       collection: storageRustle
 
@@ -123,17 +121,4 @@
     whitelist:
       components:
       - Hands
-  - type: SetSelector
-    possibleSets:
-    - TTTStealthSet
-    - TTTLoudSet
-    - TTTMixedSet
-    maxSelectedSets: 1
-    spawnedStoragePrototype: ClothingBackpackDuffel
-    spawnedStorageContainer: storagebase
-    approveSound:
-      collection: storageRustle
-  - type: UserInterface
-    interfaces:
-      enum.SetSelectorUIKey.Key:
-        type: SetSelectorBoundUserInterface
+  - type: TTTKitImplant
