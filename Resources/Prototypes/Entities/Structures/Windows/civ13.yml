@@ -1,0 +1,77 @@
+# SPDX-FileCopyrightText: 2025 Civ13 contributors <https://github.com/Civ13/Civ13>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Window ported from Civ13 (https://github.com/Civ13/Civ13), AGPL-3.0.
+# Static (non-smoothing) full-tile window intended for mapping.
+
+- type: entity
+  parent: BaseStructure
+  id: WindowCiv13
+  name: window
+  suffix: Civ13
+  description: A window with a wooden frame.
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Window
+  components:
+  - type: Tag
+    tags:
+    - Window
+  - type: WallMount
+    arc: 360
+  - type: MeleeSound
+    soundGroups:
+      Brute:
+        collection: GlassSmack
+  - type: Sprite
+    drawdepth: WallTops
+    sprite: Structures/Windows/Civ13/window.rsi
+    state: full
+  - type: Icon
+    sprite: Structures/Windows/Civ13/window.rsi
+    state: full
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb {}
+        mask:
+        - FullTileMask
+        layer:
+        - GlassLayer
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Glass
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Airtight
+  - type: StaticPrice
+    price: 100
+  - type: BlockWeather

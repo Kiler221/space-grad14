@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2025 Civ13 contributors <https://github.com/Civ13/Civ13>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Walls ported from Civ13 (https://github.com/Civ13/Civ13), AGPL-3.0.
+# Static (non-smoothing) full-tile walls intended for mapping.
+
+- type: entity
+  parent: BaseWall
+  id: WallCiv13Stone
+  name: stone wall
+  suffix: Civ13
+  components:
+  - type: Sprite
+    sprite: Structures/Walls/Civ13/stone.rsi
+    state: full
+  - type: Icon
+    sprite: Structures/Walls/Civ13/stone.rsi
+    state: full
+
+- type: entity
+  parent: BaseWall
+  id: WallCiv13Wood
+  name: wooden wall
+  suffix: Civ13
+  components:
+  - type: Sprite
+    sprite: Structures/Walls/Civ13/wood.rsi
+    state: full
+  - type: Icon
+    sprite: Structures/Walls/Civ13/wood.rsi
+    state: full
+
+- type: entity
+  parent: BaseWall
+  id: WallCiv13Brick
+  name: brick wall
+  suffix: Civ13
+  components:
+  - type: Sprite
+    sprite: Structures/Walls/Civ13/brick.rsi
+    state: full
+  - type: Icon
+    sprite: Structures/Walls/Civ13/brick.rsi
+    state: full

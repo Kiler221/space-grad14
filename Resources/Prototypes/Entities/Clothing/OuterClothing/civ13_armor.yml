@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2025 Civ13 contributors <https://github.com/Civ13/Civ13>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Armor vests using item icons ported from Civ13 (https://github.com/Civ13/Civ13), AGPL-3.0.
+# Equipped (worn-on-body) visuals are inherited from the parent SS14 armor;
+# only the world/inventory icon uses the Civ13 sprite.
+
+- type: entity
+  parent: ClothingOuterArmorBasic
+  id: ClothingOuterArmorCiv13Police
+  name: police armor vest
+  suffix: Civ13
+  description: A stab-resistant law-enforcement vest with reinforced plating.
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Armor/Civ13/police.rsi
+
+- type: entity
+  parent: ClothingOuterArmorBulletproof
+  id: ClothingOuterArmorCiv13Military
+  name: military armor vest
+  suffix: Civ13
+  description: A heavy military plate carrier offering strong ballistic protection.
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Armor/Civ13/military.rsi
+
+- type: entity
+  parent: ClothingOuterArmorBasicSlim
+  id: ClothingOuterArmorCiv13Civilian
+  name: padded vest
+  suffix: Civ13
+  description: A cheap padded vest offering modest protection for civilians.
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Armor/Civ13/civilian.rsi

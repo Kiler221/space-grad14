@@ -1,0 +1,64 @@
+# SPDX-FileCopyrightText: 2025 Civ13 contributors <https://github.com/Civ13/Civ13>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Furniture ported from Civ13 (https://github.com/Civ13/Civ13), AGPL-3.0.
+
+- type: entity
+  parent: UnanchoredChairBase
+  id: ChairCiv13Wood
+  name: wooden chair
+  suffix: Civ13
+  description: A simple wooden chair.
+  components:
+  - type: Sprite
+    sprite: Structures/Furniture/Civ13/chair.rsi
+    state: chair
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Wood
+
+- type: entity
+  parent: ChairBase
+  id: SofaCiv13
+  name: sofa
+  suffix: Civ13
+  description: A comfortable, well-worn sofa.
+  components:
+  - type: Sprite
+    sprite: Structures/Furniture/Civ13/sofa.rsi
+    state: sofa
+
+- type: entity
+  parent: BaseStructure
+  id: TableCiv13Wood
+  name: wooden table
+  suffix: Civ13
+  description: A sturdy wooden table.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: Structures/Furniture/Civ13/table.rsi
+    state: full
+  - type: Icon
+    sprite: Structures/Furniture/Civ13/table.rsi
+    state: full
+  - type: PlaceableSurface
+  - type: Climbable
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 55
+        mask:
+        - TableMask
+        layer:
+        - TableLayer

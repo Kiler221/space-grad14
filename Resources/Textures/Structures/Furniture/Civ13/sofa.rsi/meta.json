@@ -1,0 +1,15 @@
+{
+    "version": 1,
+    "license": "AGPL-3.0-or-later",
+    "copyright": "Sprite \"fancysofa_middle\" taken from Civ13 (https://github.com/Civ13/Civ13) icons/obj/bed_chair.dmi, licensed AGPL-3.0.",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "sofa",
+            "directions": 4
+        }
+    ]
+}

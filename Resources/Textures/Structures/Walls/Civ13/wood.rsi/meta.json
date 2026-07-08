@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "license": "AGPL-3.0-or-later",
+    "copyright": "Sprite \"b_wood_wall\" taken from Civ13 (https://github.com/Civ13/Civ13) icons/turf/walls.dmi, licensed AGPL-3.0.",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "full"
+        }
+    ]
+}
