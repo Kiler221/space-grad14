@@ -7,12 +7,17 @@ using Content.Server.GameTicking.Rules.Components;
 using Content.Server.Roles;
 using Content.Server.RoundEnd;
 using Content.Server.Station.Systems;
+using Content.Shared._TTT;
+using Content.Shared.Examine;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
+using Content.Shared.Implants;
+using Content.Shared.Interaction.Events;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Popups;
 using Content.Shared.Roles;
 using Robust.Shared.Timing;
 
@@ -27,10 +32,13 @@ public sealed class TTTRuleSystem : GameRuleSystem<TTTRuleComponent>
     [Dependency] private readonly AntagSelectionSystem _antag = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private readonly SharedSubdermalImplantSystem _implant = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly RoundEndSystem _roundEnd = default!;
     [Dependency] private readonly StationSystem _station = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly SharedRoleSystem _roles = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
 
@@ -40,6 +48,9 @@ public sealed class TTTRuleSystem : GameRuleSystem<TTTRuleComponent>
 
         SubscribeLocalEvent<TTTRuleComponent, AfterAntagEntitySelectedEvent>(AfterAntagSelected);
         SubscribeLocalEvent<TTTTerroristRoleComponent, GetBriefingEvent>(OnGetBriefing);
+
+        SubscribeLocalEvent<TTTPocketWatchComponent, UseInHandEvent>(OnWatchUse);
+        SubscribeLocalEvent<TTTPocketWatchComponent, ExaminedEvent>(OnWatchExamined);
     }
 
     protected override void Started(EntityUid uid, TTTRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
@@ -86,21 +97,77 @@ public sealed class TTTRuleSystem : GameRuleSystem<TTTRuleComponent>
 
     private void AfterAntagSelected(Entity<TTTRuleComponent> ent, ref AfterAntagEntitySelectedEvent args)
     {
-        ent.Comp.TotalTerrorists++;
-
         var mob = args.EntityUid;
 
-        _antag.SendBriefing(mob, Loc.GetString("ttt-terrorist-role-greeting"), Color.Red, null);
+        if (!TryComp<MindContainerComponent>(mob, out var mindContainer) || mindContainer.Mind is not { } mindId)
+            return;
 
-        // Give the terrorist their kit selection menu and open it right away.
-        var selector = Spawn(ent.Comp.KitSelectorProto, _transform.GetMapCoordinates(mob));
-        _hands.TryPickupAnyHand(mob, selector);
-        _ui.OpenUi(selector, SetSelectorUIKey.Key, mob);
+        if (_roles.MindHasRole<TTTTerroristRoleComponent>(mindId))
+        {
+            ent.Comp.TotalTerrorists++;
+
+            _antag.SendBriefing(mob, Loc.GetString("ttt-terrorist-role-greeting"), Color.Red, null);
+
+            // Instead of a physical toolbox, the terrorist gets a concealed storage implant.
+            _implant.AddImplants(mob, new[] { ent.Comp.ToolboxImplantProto });
+
+            // Give the terrorist their kit selection menu and open it right away.
+            var selector = Spawn(ent.Comp.KitSelectorProto, _transform.GetMapCoordinates(mob));
+            _hands.TryPickupAnyHand(mob, selector);
+            _ui.OpenUi(selector, SetSelectorUIKey.Key, mob);
+        }
+        else if (_roles.MindHasRole<TTTOfficerRoleComponent>(mindId))
+        {
+            _antag.SendBriefing(mob, Loc.GetString("ttt-officer-role-greeting"), Color.CornflowerBlue, null);
+
+            // Officers get a fixed loadout: a bag prefilled with their equipment, no selection.
+            var bag = Spawn(ent.Comp.OfficerBackpackProto, _transform.GetMapCoordinates(mob));
+            _hands.TryPickupAnyHand(mob, bag);
+        }
     }
 
     private void OnGetBriefing(Entity<TTTTerroristRoleComponent> role, ref GetBriefingEvent args)
     {
         args.Append(Loc.GetString("ttt-terrorist-role-greeting"));
+    }
+
+    private void OnWatchUse(Entity<TTTPocketWatchComponent> ent, ref UseInHandEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        if (!TryGetTimeString(out var text))
+            return;
+
+        _popup.PopupEntity(text, ent, args.User);
+        args.Handled = true;
+    }
+
+    private void OnWatchExamined(Entity<TTTPocketWatchComponent> ent, ref ExaminedEvent args)
+    {
+        if (TryGetTimeString(out var text))
+            args.PushMarkup(text);
+    }
+
+    private bool TryGetTimeString(out string text)
+    {
+        text = string.Empty;
+
+        var query = EntityQueryEnumerator<TTTRuleComponent>();
+        while (query.MoveNext(out var rule))
+        {
+            if (rule.RoundStartTime is not { } start)
+                continue;
+
+            var remaining = rule.RoundDuration - (_timing.CurTime - start);
+            if (remaining < TimeSpan.Zero)
+                remaining = TimeSpan.Zero;
+
+            text = Loc.GetString("ttt-watch-remaining", ("time", remaining.ToString(@"mm\:ss")));
+            return true;
+        }
+
+        return false;
     }
 
     private void CountAlive(out int terrorists, out int citizens)
@@ -117,7 +184,7 @@ public sealed class TTTRuleSystem : GameRuleSystem<TTTRuleComponent>
             if (mindContainer.Mind is not { } mindId)
                 continue;
 
-            if (HasComp<TTTTerroristRoleComponent>(mindId))
+            if (_roles.MindHasRole<TTTTerroristRoleComponent>(mindId))
                 terrorists++;
             else
                 citizens++;

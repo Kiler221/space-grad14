@@ -26,7 +26,7 @@ public sealed partial class TTTRuleComponent : Component
     ///     Maximum length of a round. When it elapses, the citizens win.
     /// </summary>
     [DataField]
-    public TimeSpan RoundDuration = TimeSpan.FromMinutes(13);
+    public TimeSpan RoundDuration = TimeSpan.FromMinutes(10);
 
     [DataField]
     public TimeSpan? RoundStartTime;
@@ -36,6 +36,18 @@ public sealed partial class TTTRuleComponent : Component
     /// </summary>
     [DataField]
     public EntProtoId KitSelectorProto = "TTTTerroristKitSelector";
+
+    /// <summary>
+    ///     Concealed storage implant given to terrorists in place of a physical toolbox.
+    /// </summary>
+    [DataField]
+    public EntProtoId ToolboxImplantProto = "StorageImplant";
+
+    /// <summary>
+    ///     Prefilled bag given to officers on spawn (fixed loadout, no selection).
+    /// </summary>
+    [DataField]
+    public EntProtoId OfficerBackpackProto = "TTTOfficerBackpack";
 
     /// <summary>
     ///     How many terrorists were assigned this round. Win conditions based on

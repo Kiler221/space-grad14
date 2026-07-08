@@ -100,6 +100,8 @@
   equipment:
     id: PassengerPDA
     ears: ClothingHeadsetGrey
+    back: ClothingBackpack
+    pocket1: TTTPocketWatch
   #storage:
     #back:
     #- Stuff

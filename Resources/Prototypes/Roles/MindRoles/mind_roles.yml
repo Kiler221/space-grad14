@@ -317,3 +317,12 @@
     antagPrototype: Thief
     subtype: role-subtype-thief
   - type: TTTTerroristRole
+
+# TTT Officer
+- type: entity
+  parent: BaseMindRole
+  id: MindRoleTTTOfficer
+  name: Officer Role
+  components:
+  - type: MindRole
+  - type: TTTOfficerRole

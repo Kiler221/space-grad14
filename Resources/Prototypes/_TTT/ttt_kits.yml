@@ -65,7 +65,33 @@
     - TTTLoudSet
     - TTTMixedSet
     maxSelectedSets: 1
-    spawnedStoragePrototype: ClothingBackpackDuffelSyndicate
+    spawnedStoragePrototype: ClothingBackpackDuffel
     spawnedStorageContainer: storagebase
     approveSound:
       collection: storageRustle
+
+- type: entity
+  id: TTTPocketWatch
+  parent: BaseItem
+  name: карманные часы
+  description: Показывают, сколько времени осталось до конца смены. Активируйте в руке, чтобы посмотреть время.
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/wristwatch.rsi
+    state: wristwatch
+  - type: Item
+    sprite: Objects/Devices/wristwatch.rsi
+    size: Small
+  - type: TTTPocketWatch
+
+- type: entity
+  id: TTTOfficerBackpack
+  parent: ClothingBackpack
+  suffix: TTT Officer
+  name: сумка офицера
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponPistolMk58
+    - id: MagazinePistol
+    - id: MagazinePistol

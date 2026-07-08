@@ -410,6 +410,14 @@
       multiAntagSetting: NotExclusive
       mindRoles:
       - MindRoleTTTTerrorist
+    - prefRoles: [ Thief ]
+      max: 2
+      playerRatio: 8
+      lateJoinAdditional: false
+      multiAntagSetting: NotExclusive
+      agentName: ttt-officer-round-end-agent-name
+      mindRoles:
+      - MindRoleTTTOfficer
 
 - type: entity
   id: Revolutionary

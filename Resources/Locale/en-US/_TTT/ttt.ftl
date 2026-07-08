@@ -19,3 +19,9 @@ selectable-set-ttt-loud-description = Тяжёлое вооружение для
 
 selectable-set-ttt-mixed-name = Смешанный набор
 selectable-set-ttt-mixed-description = Сбалансированный набор: пистолет Mk 58, боевой нож, дымовая и светошумовая гранаты, а также глушилка связи.
+
+ttt-officer-round-end-agent-name = офицер
+
+ttt-officer-role-greeting = Вы — офицер. Найдите и ликвидируйте террористов, защищая мирных жителей. Ваше снаряжение уже лежит в сумке.
+
+ttt-watch-remaining = До конца смены осталось: { $time }
