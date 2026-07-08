@@ -39,16 +39,38 @@
   name: selectable-set-ttt-mixed-name
   description: selectable-set-ttt-mixed-description
   sprite:
-    sprite: Objects/Weapons/Guns/Pistols/cobra.rsi
+    sprite: Objects/Weapons/Guns/Pistols/glock17.rsi
     state: icon
   content:
-  - WeaponPistolMk58
+  - WeaponPistolGlock17
   - MagazinePistol
   - MagazinePistol
   - CombatKnife
   - SmokeGrenade
   - GrenadeFlash
   - RadioJammer
+
+# Glock-17: a standard .35 pistol reskin using the sprites supplied by the repository owner. It
+# shares the MK58 base, so it feeds from ordinary pistol magazines (MagazinePistol).
+- type: entity
+  name: Глок-17
+  parent: BaseWeaponPistol
+  id: WeaponPistolGlock17
+  description: Надёжный самозарядный пистолет под патрон .35. Питается из пистолетных магазинов .35 Auto.
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Pistols/glock17.rsi
+    layers:
+    - state: icon
+      map: ["enum.GunVisualLayers.Base"]
+  - type: Clothing
+    sprite: Objects/Weapons/Guns/Pistols/glock17.rsi
+  - type: Gun
+    fireRate: 5
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
 
 - type: entity
   id: TTTTerroristKitSelector
@@ -67,13 +89,14 @@
     maxSelectedSets: 1
     approveSound:
       collection: storageRustle
+    playSparksEffect: false
   - type: TTTKitSelector
 
 - type: entity
   id: TTTPocketWatch
   parent: BaseItem
   name: карманные часы
-  description: Показывают, сколько времени осталось до конца смены. Активируйте в руке, чтобы посмотреть время.
+  description: Показывают, сколько времени осталось до конца раунда. Активируйте в руке, чтобы посмотреть время.
   components:
   - type: Sprite
     sprite: Objects/Devices/wristwatch.rsi
