@@ -51,6 +51,8 @@ public sealed class TTTRuleSystem : GameRuleSystem<TTTRuleComponent>
 
         SubscribeLocalEvent<TTTPocketWatchComponent, UseInHandEvent>(OnWatchUse);
         SubscribeLocalEvent<TTTPocketWatchComponent, ExaminedEvent>(OnWatchExamined);
+
+        SubscribeLocalEvent<SetSelectorComponent, OpenTTTKitEvent>(OnKitImplantOpen);
     }
 
     protected override void Started(EntityUid uid, TTTRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
@@ -108,13 +110,14 @@ public sealed class TTTRuleSystem : GameRuleSystem<TTTRuleComponent>
 
             _antag.SendBriefing(mob, Loc.GetString("ttt-terrorist-role-greeting"), Color.Red, null);
 
-            // Instead of a physical toolbox, the terrorist gets a concealed storage implant.
-            _implant.AddImplants(mob, new[] { ent.Comp.ToolboxImplantProto });
+            // The terrorist carries no physical items: a concealed storage implant replaces the
+            // toolbox, and a second implant grants the kit-selection menu via an action.
+            _implant.AddImplant(mob, ent.Comp.ToolboxImplantProto);
+            var kitImplant = _implant.AddImplant(mob, ent.Comp.KitImplantProto);
 
-            // Give the terrorist their kit selection menu and open it right away.
-            var selector = Spawn(ent.Comp.KitSelectorProto, _transform.GetMapCoordinates(mob));
-            _hands.TryPickupAnyHand(mob, selector);
-            _ui.OpenUi(selector, SetSelectorUIKey.Key, mob);
+            // Open the kit-selection menu right away; it can be reopened with the implant action.
+            if (kitImplant is { } implant)
+                _ui.OpenUi(implant, SetSelectorUIKey.Key, mob);
         }
         else if (_roles.MindHasRole<TTTOfficerRoleComponent>(mindId))
         {
@@ -124,6 +127,15 @@ public sealed class TTTRuleSystem : GameRuleSystem<TTTRuleComponent>
             var bag = Spawn(ent.Comp.OfficerBackpackProto, _transform.GetMapCoordinates(mob));
             _hands.TryPickupAnyHand(mob, bag);
         }
+    }
+
+    private void OnKitImplantOpen(Entity<SetSelectorComponent> ent, ref OpenTTTKitEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        _ui.OpenUi(ent.Owner, SetSelectorUIKey.Key, args.Performer);
+        args.Handled = true;
     }
 
     private void OnGetBriefing(Entity<TTTTerroristRoleComponent> role, ref GetBriefingEvent args)

@@ -44,6 +44,13 @@ public sealed partial class TTTRuleComponent : Component
     public EntProtoId ToolboxImplantProto = "StorageImplant";
 
     /// <summary>
+    ///     Implant that grants the kit-selection menu (via an action) in place of a physical
+    ///     toolbox. The chosen kit spawns in a bag next to the terrorist.
+    /// </summary>
+    [DataField]
+    public EntProtoId KitImplantProto = "TTTKitImplant";
+
+    /// <summary>
     ///     Prefilled bag given to officers on spawn (fixed loadout, no selection).
     /// </summary>
     [DataField]

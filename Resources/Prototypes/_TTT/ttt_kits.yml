@@ -95,3 +95,45 @@
     - id: WeaponPistolMk58
     - id: MagazinePistol
     - id: MagazinePistol
+
+- type: entity
+  id: ActionOpenTTTKit
+  name: Выбрать набор террориста
+  description: Открывает меню выбора снаряжения террориста.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    icon:
+      sprite: Objects/Tools/Toolboxes/toolbox_thief.rsi
+      state: icon
+    useDelay: 1
+  - type: InstantAction
+    event: !type:OpenTTTKitEvent
+
+- type: entity
+  parent: BaseSubdermalImplant
+  id: TTTKitImplant
+  name: имплант снаряжения террориста
+  description: Скрытый имплант, позволяющий выбрать и получить набор снаряжения террориста.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SubdermalImplant
+    implantAction: ActionOpenTTTKit
+    whitelist:
+      components:
+      - Hands
+  - type: SetSelector
+    possibleSets:
+    - TTTStealthSet
+    - TTTLoudSet
+    - TTTMixedSet
+    maxSelectedSets: 1
+    spawnedStoragePrototype: ClothingBackpackDuffel
+    spawnedStorageContainer: storagebase
+    approveSound:
+      collection: storageRustle
+  - type: UserInterface
+    interfaces:
+      enum.SetSelectorUIKey.Key:
+        type: SetSelectorBoundUserInterface
