@@ -169,6 +169,13 @@ public sealed partial class AntagSelectionComponent : Component
 public partial struct AntagSelectionDefinition()
 {
     /// <summary>
+    /// Locale id for the round-end agent name of this specific definition.
+    /// Informational fallback; the component-level <see cref="AntagSelectionComponent.AgentName"/> drives the round-end summary.
+    /// </summary>
+    [DataField]
+    public LocId? AgentName;
+
+    /// <summary>
     /// A list of jobs which cannnot roll this antag. | GOOBSTATION
     /// </summary>
     [DataField("jobBlacklist")]
