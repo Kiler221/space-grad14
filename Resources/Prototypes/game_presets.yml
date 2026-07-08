@@ -235,6 +235,17 @@
   - BasicRoundstartVariation
 
 - type: gamePreset
+  id: TTT
+  alias:
+    - ttt
+  name: ttt-title
+  description: ttt-description
+  showInVote: true
+  rules:
+  - TTT
+  - BasicRoundstartVariation
+
+- type: gamePreset
   id: Deathmatch
   alias:
     - deathmatch

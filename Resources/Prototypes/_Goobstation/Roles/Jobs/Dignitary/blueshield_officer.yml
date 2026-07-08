@@ -29,6 +29,7 @@
 
 - type: job
   id: BlueshieldOfficer
+  setPreference: false
   name: job-name-bs
   description: job-description-bs
   playTimeTracker: JobBlueshieldOfficer

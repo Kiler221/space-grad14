@@ -131,6 +131,7 @@
 
 - type: job
   id: Warden
+  setPreference: false
   name: job-name-warden
   description: job-description-warden
   playTimeTracker: JobWarden

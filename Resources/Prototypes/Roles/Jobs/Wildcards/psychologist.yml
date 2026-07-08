@@ -100,6 +100,7 @@
 
 - type: job
   id: Psychologist
+  setPreference: false
   name: job-name-psychologist
   description: job-description-psychologist
   playTimeTracker: JobPsychologist

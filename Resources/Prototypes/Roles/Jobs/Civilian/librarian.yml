@@ -65,6 +65,7 @@
 
 - type: job
   id: Librarian
+  setPreference: false
   name: job-name-librarian
   description: job-description-librarian
   playTimeTracker: JobLibrarian

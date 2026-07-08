@@ -6,6 +6,7 @@
 
 - type: antag
   id: Dragon
+  setPreference: false
   name: roles-antag-dragon-name
   antagonist: true
   objective: roles-antag-dragon-objective

@@ -85,6 +85,7 @@
 
 - type: job
   id: SecurityOfficer
+  setPreference: false
   name: job-name-security
   description: job-description-security
   playTimeTracker: JobSecurityOfficer

@@ -65,6 +65,7 @@
 
 - type: job
   id: Detective
+  setPreference: false
   name: job-name-detective
   description: job-description-detective
   playTimeTracker: JobDetective

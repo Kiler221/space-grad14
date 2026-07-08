@@ -55,6 +55,7 @@
 
 - type: job
   id: Reporter
+  setPreference: false
   name: job-name-reporter
   description: job-description-reporter
   playTimeTracker: JobReporter

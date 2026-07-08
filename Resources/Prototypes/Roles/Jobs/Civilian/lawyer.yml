@@ -67,6 +67,7 @@
 
 - type: job
   id: Lawyer
+  setPreference: false
   name: job-name-lawyer
   description: job-description-lawyer
   playTimeTracker: JobLawyer

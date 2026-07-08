@@ -70,6 +70,7 @@
 
 - type: job
   id: Scientist
+  setPreference: false
   name: job-name-scientist
   description: job-description-scientist
   playTimeTracker: JobScientist

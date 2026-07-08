@@ -10,6 +10,7 @@
 
 - type: antag
   id: LoneAbductorAntag
+  setPreference: false
   name: abductor-lone-ghost-role-name
   antagonist: true
   objective: roles-antag-abductor-objective
@@ -25,6 +26,7 @@
 
 - type: antag
   id: AbductorScientistAntag
+  setPreference: false
   name: abductor-scientist-ghost-role-name
   antagonist: true
   objective: roles-antag-abductor-objective
@@ -37,6 +39,7 @@
 
 - type: antag
   id: AbductorAgentAntag
+  setPreference: false
   name: abductor-agent-ghost-role-name
   antagonist: true
   objective: roles-antag-abductor-objective
@@ -49,6 +52,7 @@
 
 - type: antag
   id: AbductorVictimAntag
+  setPreference: false
   name: abductor-victim-role-name
   antagonist: true
   objective: roles-antag-abductor-victim

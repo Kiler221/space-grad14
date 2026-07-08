@@ -51,6 +51,7 @@
 
 - type: job
   id: ResearchAssistant
+  setPreference: false
   name: job-name-research-assistant
   description: job-description-research-assistant
   playTimeTracker: JobResearchAssistant

@@ -121,6 +121,7 @@
 
 - type: job
   id: Clown
+  setPreference: false
   name: job-name-clown
   description: job-description-clown
   playTimeTracker: JobClown

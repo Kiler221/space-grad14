@@ -57,6 +57,7 @@
 
 - type: job
   id: Musician
+  setPreference: false
   name: job-name-musician
   description: job-description-musician
   playTimeTracker: JobMusician

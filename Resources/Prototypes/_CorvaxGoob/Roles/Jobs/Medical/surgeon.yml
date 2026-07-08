@@ -1,5 +1,6 @@
 - type: job
   id: Surgeon
+  setPreference: false
   name: job-name-surgeon
   description: job-description-surgeon
   playTimeTracker: JobSurgeon

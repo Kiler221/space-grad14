@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Trouble in the Town - terrorist equipment sets and the kit selection menu.
+
+- type: selectableSet
+  id: TTTStealthSet
+  name: selectable-set-ttt-stealth-name
+  description: selectable-set-ttt-stealth-description
+  sprite:
+    sprite: Clothing/Mask/gas.rsi
+    state: icon
+  content:
+  - EnergyDagger
+  - WeaponPistolViper
+  - MagazinePistol
+  - MagazinePistol
+  - ClothingMaskGasVoiceChameleon
+  - SmokeGrenade
+  - SmokeGrenade
+
+- type: selectableSet
+  id: TTTLoudSet
+  name: selectable-set-ttt-loud-name
+  description: selectable-set-ttt-loud-description
+  sprite:
+    sprite: Objects/Weapons/Grenades/syndgrenade.rsi
+    state: icon
+  content:
+  - WeaponSubMachineGunC20r
+  - MagazinePistolSubMachineGun
+  - MagazinePistolSubMachineGun
+  - MagazinePistolSubMachineGun
+  - CombatKnife
+  - GrenadeFlash
+  - GrenadeFlash
+
+- type: selectableSet
+  id: TTTMixedSet
+  name: selectable-set-ttt-mixed-name
+  description: selectable-set-ttt-mixed-description
+  sprite:
+    sprite: Objects/Weapons/Guns/Pistols/cobra.rsi
+    state: icon
+  content:
+  - WeaponPistolMk58
+  - MagazinePistol
+  - MagazinePistol
+  - CombatKnife
+  - SmokeGrenade
+  - GrenadeFlash
+  - RadioJammer
+
+- type: entity
+  id: TTTTerroristKitSelector
+  name: набор террориста
+  description: Выберите своё снаряжение. Изменить выбор нельзя, так что выбирайте с умом.
+  parent: [ BaseItem, BaseSetSelector ]
+  components:
+  - type: Sprite
+    sprite: Objects/Tools/Toolboxes/toolbox_thief.rsi
+    state: icon
+  - type: SetSelector
+    possibleSets:
+    - TTTStealthSet
+    - TTTLoudSet
+    - TTTMixedSet
+    maxSelectedSets: 1
+    spawnedStoragePrototype: ClothingBackpackDuffelSyndicate
+    spawnedStorageContainer: storagebase
+    approveSound:
+      collection: storageRustle

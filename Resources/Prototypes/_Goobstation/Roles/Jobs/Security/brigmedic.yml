@@ -5,6 +5,7 @@
 
 - type: job
   id: Brigmedic
+  setPreference: false
   name: job-name-brigmedic
   description: job-description-brigmedic
   playTimeTracker: JobBrigmedic

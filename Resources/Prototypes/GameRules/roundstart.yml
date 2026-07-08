@@ -393,6 +393,25 @@
       - MindRoleTraitor
 
 - type: entity
+  id: TTT
+  parent: BaseGameRule
+  components:
+  - type: GameRule
+    minPlayers: 3
+  - type: TTTRule
+  - type: AntagSelection
+    selectionTime: IntraPlayerSpawn
+    agentName: ttt-terrorist-round-end-agent-name
+    definitions:
+    - prefRoles: [ Thief ]
+      max: 4
+      playerRatio: 4
+      lateJoinAdditional: false
+      multiAntagSetting: NotExclusive
+      mindRoles:
+      - MindRoleTTTTerrorist
+
+- type: entity
   id: Revolutionary
   parent: BaseGameRule
   components:

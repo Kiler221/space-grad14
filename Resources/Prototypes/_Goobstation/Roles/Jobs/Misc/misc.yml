@@ -8,6 +8,7 @@
 
 - type: job
   id: Overall
+  setPreference: false
   name: job-name-overall
   playTimeTracker: Overall
 

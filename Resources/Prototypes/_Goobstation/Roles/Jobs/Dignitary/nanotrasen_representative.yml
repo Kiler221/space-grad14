@@ -95,6 +95,7 @@
 
 - type: job
   id: NanotrasenRepresentative
+  setPreference: false
   name: job-name-ntr
   description: job-description-ntr
   playTimeTracker: JobNanotrasenRepresentative

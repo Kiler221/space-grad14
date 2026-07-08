@@ -1,5 +1,6 @@
 - type: antag
   id: Xenomorph
+  setPreference: false
   name: roles-antag-xenomorph-name
   antagonist: true
   objective: roles-antag-xenomorph-objective

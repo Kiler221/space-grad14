@@ -126,6 +126,7 @@
 
 - type: job
   id: Quartermaster
+  setPreference: false
   name: job-name-qm
   description: job-description-qm
   playTimeTracker: JobQuartermaster

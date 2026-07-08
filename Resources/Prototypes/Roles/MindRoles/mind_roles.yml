@@ -306,3 +306,14 @@
     exclusiveAntag: true
     subtype: role-subtype-zombie
   - type: ZombieRole
+
+# TTT Terrorist
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleTTTTerrorist
+  name: Terrorist Role
+  components:
+  - type: MindRole
+    antagPrototype: Thief
+    subtype: role-subtype-thief
+  - type: TTTTerroristRole

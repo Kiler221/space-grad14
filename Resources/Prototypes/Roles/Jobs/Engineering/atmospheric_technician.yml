@@ -61,6 +61,7 @@
 
 - type: job
   id: AtmosphericTechnician
+  setPreference: false
   name: job-name-atmostech
   description: job-description-atmostech
   playTimeTracker: JobAtmosphericTechnician

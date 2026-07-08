@@ -133,6 +133,7 @@
 
 - type: job
   id: ResearchDirector
+  setPreference: false
   name: job-name-rd
   description: job-description-rd
   playTimeTracker: JobResearchDirector
