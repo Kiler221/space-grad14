@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2025 Civ13 contributors <https://github.com/Civ13/Civ13>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Floor tiles ported from Civ13 (https://github.com/Civ13/Civ13), AGPL-3.0.
+
+- type: tile
+  id: FloorCiv13Grass
+  name: tiles-civ13-grass
+  sprite: /Textures/Tiles/Civ13/grass.png
+  variants: 1
+  isSubfloor: true
+  indestructible: true
+  footstepSounds:
+    collection: FootstepGrass
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorCiv13Dirt
+  name: tiles-civ13-dirt
+  sprite: /Textures/Tiles/Civ13/dirt.png
+  variants: 1
+  isSubfloor: true
+  indestructible: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorCiv13Wood
+  name: tiles-civ13-wood
+  sprite: /Textures/Tiles/Civ13/wood.png
+  variants: 1
+  baseTurf: Plating
+  indestructible: true
+  footstepSounds:
+    collection: FootstepWood
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorCiv13StoneBrick
+  name: tiles-civ13-stonebrick
+  sprite: /Textures/Tiles/Civ13/stonebrick.png
+  variants: 1
+  baseTurf: Plating
+  indestructible: true
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000

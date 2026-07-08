@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2025 Civ13 contributors <https://github.com/Civ13/Civ13>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  name: PPSh-41
+  parent: [BaseWeaponSubMachineGun, BaseSecurityContraband]
+  id: WeaponSubMachineGunPPSh
+  description: A rugged, drum-fed submachine gun of old-Earth design, famed for its blistering rate of fire and simple construction. Feeds from .35 Auto SMG magazines.
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/SMGs/ppsh.rsi
+    layers:
+      - state: base
+        map: ["enum.GunVisualLayers.Base"]
