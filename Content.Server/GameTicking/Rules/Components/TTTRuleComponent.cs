@@ -38,17 +38,18 @@ public sealed partial class TTTRuleComponent : Component
     public EntProtoId KitSelectorProto = "TTTTerroristKitSelector";
 
     /// <summary>
-    ///     Concealed storage implant given to terrorists in place of a physical toolbox.
+    ///     Action granted to terrorists that (re)opens the kit-selection menu. It is bound to the
+    ///     selector entity, so it is removed automatically once the kit is chosen.
     /// </summary>
     [DataField]
-    public EntProtoId ToolboxImplantProto = "StorageImplant";
+    public EntProtoId KitActionProto = "ActionOpenTTTKit";
 
     /// <summary>
-    ///     Implant that grants the kit-selection menu (via an action) in place of a physical
-    ///     toolbox. The chosen kit spawns in a bag next to the terrorist.
+    ///     Backpack equipped on a terrorist if they spawned without one, so the chosen kit has
+    ///     somewhere to go. Regular citizens are not given a backpack.
     /// </summary>
     [DataField]
-    public EntProtoId KitImplantProto = "TTTKitImplant";
+    public EntProtoId TerroristBackpackProto = "ClothingBackpack";
 
     /// <summary>
     ///     Prefilled bag given to officers on spawn (fixed loadout, no selection).

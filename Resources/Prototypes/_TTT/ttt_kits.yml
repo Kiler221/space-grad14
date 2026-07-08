@@ -67,6 +67,7 @@
     maxSelectedSets: 1
     approveSound:
       collection: storageRustle
+  - type: TTTKitSelector
 
 - type: entity
   id: TTTPocketWatch
@@ -109,16 +110,11 @@
   - type: InstantAction
     event: !type:OpenTTTKitEvent
 
-- type: entity
-  parent: BaseSubdermalImplant
-  id: TTTKitImplant
-  name: имплант снаряжения террориста
-  description: Скрытый имплант, позволяющий выбрать и получить набор снаряжения террориста.
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: SubdermalImplant
-    implantAction: ActionOpenTTTKit
-    whitelist:
-      components:
-      - Hands
-  - type: TTTKitImplant
+# Antag role definition for the terrorist. Selection still uses the Thief preference; this only
+# controls the role name and objective text shown to the player.
+- type: antag
+  id: TTTTerrorist
+  name: roles-antag-ttt-terrorist-name
+  antagonist: true
+  setPreference: false
+  objective: roles-antag-ttt-terrorist-objective

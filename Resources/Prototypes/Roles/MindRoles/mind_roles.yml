@@ -314,7 +314,7 @@
   name: Terrorist Role
   components:
   - type: MindRole
-    antagPrototype: Thief
+    antagPrototype: TTTTerrorist
     subtype: role-subtype-thief
   - type: TTTTerroristRole
 
